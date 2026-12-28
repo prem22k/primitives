@@ -223,7 +223,7 @@ function buildSelector({ type, relevant, role, atomic, id }: LiveRegionOptions) 
     ['role', role],
   ]
     .filter(([, val]) => !!val)
-    .map(([attr, val]) => `[${attr}=${val}]`)
+    .map(([attr, val]) => `[${attr}="${val}"]`)
     .join('')}`;
 }
 

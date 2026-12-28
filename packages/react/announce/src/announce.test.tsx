@@ -57,4 +57,17 @@ describe('Announce.Root', () => {
     fireEvent.click(announce);
     expect(onClick).toHaveBeenCalled();
   });
+
+  it('should support multiple `aria-relevant` values', () => {
+    render(
+      <>
+        <Announce.Root aria-relevant="additions text">First</Announce.Root>
+        <Announce.Root aria-relevant="additions text">Second</Announce.Root>
+      </>,
+    );
+
+    const regions = document.querySelectorAll('[aria-relevant="additions text"]');
+    expect(regions).toHaveLength(1);
+    expect(regions[0]).toHaveTextContent('FirstSecond');
+  });
 });
